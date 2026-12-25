@@ -22,6 +22,9 @@ function [height, wind] = get_height_CS86(varargin)
 %
 % HISTORY
 %   2015/10/04: First release
+%   2026/12/25: Flatness and elongation were swapped in the call to get_velocity,
+%               which swapped the axes of the two shape plots. The returned plume
+%               height and wind speed are unchanged
 %
 % This script was written by S. Biass and G. Bagheri
 % Copyright: S. Biass and G. Bagheri (University of Geneva) on the script
@@ -86,7 +89,7 @@ stor_deq=zeros(length(el_vec), length(fl_vec));
 % Iteration on elongation and flatness
 for iF = 1:length(fl_vec)
     for iE = 1:length(el_vec)
-        vtc             = get_velocity(d, den, fl_vec(iF), el_vec(iE));     % Get the terminal velocity of a given flatness/elongation
+        vtc             = get_velocity(d, den, el_vec(iE), fl_vec(iF));     % Get the terminal velocity of a given flatness/elongation
         d_eq            = (vtc/1.054)^2 * 1.096 / (9.81*den);               % Matching terminal velocity with equation (3) of Carey and Sparks
         [Wtmp, Htmp]    = interp_height(dw, cw, d_eq, den);                 % Retrieve height and wind for d_eq
         % Fill storage
